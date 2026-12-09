@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Thermometer, ChevronDown, Flame, CheckCircle2, ShieldAlert, Clock, Calendar, Timer, MapPin, Ticket } from 'lucide-react';
-import bgImage from '../assets/HANDS_UP.jpg'; 
+import bgImage from '../assets/HANDS_UP.JPG'; 
 import bgVideo from '../assets/Gallery_BG.mp4';
 
 function ScrollIndicator() {
