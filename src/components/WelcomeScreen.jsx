@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Thermometer, ChevronDown, Flame, CheckCircle2, ShieldAlert, Clock, Calendar, Timer, MapPin, Ticket } from 'lucide-react';
-import bgImage from '../assets/CIRCLE_LIGHT.jpg'; 
+import bgImage from '../assets/HANDS_UP.jpg'; 
 import bgVideo from '../assets/Gallery_BG.mp4';
 
 function ScrollIndicator() {
@@ -116,7 +116,7 @@ export default function WelcomeScreen({ onEnter }) {
           <ScrollIndicator />
         </div>
 
-        {/* SEÇÃO NOVA: PRÓXIMA MISSÃO / LOWEND 2.0 */}
+        {/* SEÇÃO 2: PRÓXIMA EDIÇÃO */}
         <div className="flex flex-col items-center justify-center min-h-[75vh] max-w-4xl my-16 w-full px-4">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
@@ -126,17 +126,16 @@ export default function WelcomeScreen({ onEnter }) {
             className="w-full backdrop-blur-md bg-black/80 p-8 md:p-12 rounded-2xl border border-lowend-orange/40 shadow-[0_0_40px_rgba(255,77,0,0.15)] text-left flex flex-col md:flex-row justify-between gap-10 font-mono"
           >
             {/* Esquerda: Textos e Botões */}
-            <div className="flex-1 space-y-8 flex flex-col justify-center">
-              <div className="space-y-2">
-                <span className="text-xs md:text-sm text-lowend-orange uppercase tracking-[0.3em] font-bold">
-                  PRÓXIMA MISSÃO
-                </span>
-                <h3 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter font-sans drop-shadow-[0_0_15px_rgba(255,77,0,0.3)]">
-                  LOWEND 2.0
-                </h3>
-              </div>
+            <div className="flex-1 flex flex-col justify-between space-y-8">
+              <span className="text-xs md:text-sm text-lowend-orange uppercase tracking-[0.3em] font-bold">
+                PRÓXIMA EDIÇÃO
+              </span>
 
-              <div className="flex flex-wrap gap-4 pt-2">
+              <h3 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter font-sans leading-none drop-shadow-[0_0_15px_rgba(255,77,0,0.3)]">
+                LOWEND CARNAVAL
+              </h3>
+
+              <div className="flex flex-wrap gap-4">
                 {/* Botão que leva ao Instagram */}
                 <a 
                   href="https://www.instagram.com/lowend.br"
@@ -146,8 +145,8 @@ export default function WelcomeScreen({ onEnter }) {
                 >
                   <MapPin className="w-4 h-4" /> SIGA SEU CHAMADO
                 </a>
-
-                {/* Botão de Ingressos */}
+                
+                {/* Botão de Ingressos 
                 <a
                   href="https://www.sympla.com.br/evento/lowend-2-0-nas-nuvens/3603402"
                   target="_blank"
@@ -155,37 +154,37 @@ export default function WelcomeScreen({ onEnter }) {
                   className="flex items-center justify-center gap-2 px-6 py-3 bg-lowend-orange/10 border border-lowend-orange text-lowend-orange hover:bg-lowend-orange hover:text-black transition-all rounded text-xs md:text-sm font-bold uppercase tracking-widest shadow-[0_0_15px_rgba(255,77,0,0.2)] cursor-pointer w-full md:w-auto"
                 >
                   <Ticket className="w-4 h-4" /> INGRESSOS
-                </a>
+                </a>*/}
               </div>
             </div>
+      
+            {/* Direita: Status / Radar Carnaval 2027 */}
+            <div className="flex-1 flex flex-col items-start md:items-end justify-between space-y-8 border-t md:border-t-0 md:border-l border-zinc-800 pt-8 md:pt-0 md:pl-10">
+              {/* Título superior (mesma altura e tamanho de PRÓXIMA EDIÇÃO) */}
+              <span className="text-xs md:text-sm font-bold text-lowend-orange uppercase tracking-[0.3em] text-left md:text-right drop-shadow-[0_0_10px_rgba(255,77,0,0.5)]">
+                UMA NOVA EXPERIÊNCIA TE ESPERA
+              </span>
 
-            {/* Direita: Contagem Regressiva */}
-            <div className="flex-1 flex flex-col items-start md:items-end justify-center space-y-5 border-t md:border-t-0 md:border-l border-zinc-800 pt-6 md:pt-0 md:pl-10">
-              {/* Títulos acima da contagem */}
-              <div className="flex flex-col items-start md:items-end space-y-1">
-                <span className="text-sm md:text-base font-black text-lowend-orange uppercase tracking-[0.3em] drop-shadow-[0_0_10px_rgba(255,77,0,0.5)]">
-                  UMA EDIÇÃO MAIOR E MELHOR
+              {/* Destaque da Data (centralizado na altura do LOWEND CARNAVAL) */}
+              <div className="flex items-center gap-3 text-4xl md:text-5xl font-black tracking-wider">
+                <span className="text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.2)]">
+                  FEV
+                </span>
+                <span className="text-zinc-600">//</span>
+                <span className="text-lowend-glow drop-shadow-[0_0_20px_rgba(255,77,0,0.5)]">
+                  2027
                 </span>
               </div>
-              {/* Grid dos Números */}
-              <div className="flex gap-3 md:gap-5">
-                <div className="flex flex-col items-center">
-                  <span className="text-4xl md:text-5xl font-black text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.2)] w-[1.5em] text-center">{timeLeft.days}</span>
-                  <span className="text-[10px] text-lowend-orange uppercase tracking-widest mt-1">DIAS</span>
-                </div>
-                <div className="flex flex-col items-center">
-                  <span className="text-4xl md:text-5xl font-black text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.2)] w-[1.5em] text-center">{timeLeft.hours}</span>
-                  <span className="text-[10px] text-lowend-orange uppercase tracking-widest mt-1">HORAS</span>
-                </div>
-                <div className="flex flex-col items-center">
-                  <span className="text-4xl md:text-5xl font-black text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.2)] w-[1.5em] text-center">{timeLeft.minutes}</span>
-                  <span className="text-[10px] text-lowend-orange uppercase tracking-widest mt-1">MINUTOS</span>
-                </div>
-                {/* Segundos Animados */}
-                <div className="flex flex-col items-center">
-                  <span className="text-4xl md:text-5xl font-black text-lowend-glow drop-shadow-[0_0_20px_rgba(255,77,0,0.5)] w-[1.5em] text-center">{timeLeft.seconds}</span>
-                  <span className="text-[10px] text-lowend-orange uppercase tracking-widest mt-1">SEGUNDOS</span>
-                </div>
+
+              {/* Status pulsante estilo radar (mesma altura do botão SIGA SEU CHAMADO) */}
+              <div className="flex items-center justify-center gap-2.5 px-5 py-3 rounded bg-lowend-orange/10 border border-lowend-orange/30 w-full md:w-auto">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-lowend-orange opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-lowend-orange"></span>
+                </span>
+                <span className="text-xs md:text-sm text-lowend-orange uppercase tracking-[0.25em] font-bold">
+                  AGUARDANDO COORDENADAS
+                </span>
               </div>
             </div>
           </motion.div>
@@ -200,24 +199,23 @@ export default function WelcomeScreen({ onEnter }) {
           >
             <div className="p-4 md:p-5 bg-black/60 backdrop-blur-md rounded-xl border border-zinc-800/80 flex flex-col justify-center">
               <span className="text-zinc-500 text-[10px] md:text-xs uppercase tracking-widest mb-1">DATA</span>
-              <span className="text-base md:text-xl font-bold text-white tracking-wider">14.11.26</span>
+              <span className="text-base md:text-xl font-bold text-white tracking-wider">??.02.27</span>
             </div>
             <div className="p-4 md:p-5 bg-black/60 backdrop-blur-md rounded-xl border border-zinc-800/80 flex flex-col justify-center">
               <span className="text-zinc-500 text-[10px] md:text-xs uppercase tracking-widest mb-1">HORÁRIO</span>
-              <span className="text-base md:text-xl font-bold text-white tracking-wider">21H</span>
+              <span className="text-base md:text-xl font-bold text-white tracking-wider">???</span>
             </div>
             <div className="p-4 md:p-5 bg-black/60 backdrop-blur-md rounded-xl border border-zinc-800/80 flex flex-col justify-center">
               <span className="text-zinc-500 text-[10px] md:text-xs uppercase tracking-widest mb-1">LOCAL</span>
-              <span className="text-base md:text-xl font-bold text-white tracking-wider">NAS NUVENS</span>
+              <span className="text-base md:text-xl font-bold text-white tracking-wider">???</span>
             </div>
           </motion.div>
 
           <ScrollIndicator />
         </div>
 
-
-        {/* SEÇÃO 2 */}
-        <div className="flex flex-col items-center justify-center min-h-[75vh] max-w-2xl my-12 w-full">
+        {/* SEÇÃO 3 */}
+        <div className="flex flex-col items-center justify-center min-h-[75vh] max-w-4xl my-12 w-full px-4">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -225,6 +223,7 @@ export default function WelcomeScreen({ onEnter }) {
             viewport={{ once: false }}
             className="w-full backdrop-blur-md bg-black/80 p-6 md:p-10 rounded-2xl border border-lowend-orange/30 shadow-[0_0_30px_rgba(255,77,0,0.15)] text-left space-y-8 font-mono"
           >
+            {/* Cabeçalho */}
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-4">
               <div className="flex items-center gap-2">
                 <ShieldAlert className="w-5 h-5 text-lowend-orange animate-pulse" />
@@ -233,43 +232,69 @@ export default function WelcomeScreen({ onEnter }) {
                 </span>
               </div>
               <span className="text-xs text-zinc-500 uppercase tracking-widest">
-                [ STATUS: CONCLUÍDO ]
+                [ HISTÓRICO // 2026 ]
               </span>
             </div>
 
-            <div className="space-y-1">
-              <span className="text-xs text-zinc-400 uppercase tracking-[0.3em]">
-                ÚLTIMA EDIÇÃO
-              </span>
-              <h3 className="text-3xl md:text-5xl font-black text-white uppercase tracking-wider font-sans">
-                LOWEND - O COMEÇO
-              </h3>
-            </div>
-
-            {/* Grid com Infos da Festa */}
-            <div className="grid grid-cols-3 gap-3 md:gap-4 py-2">
-              <div className="p-3 bg-zinc-950/80 rounded border border-zinc-800/80 flex flex-col justify-center">
-                <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] md:text-xs uppercase mb-1">
-                  <Calendar className="w-3.5 h-3.5 text-lowend-orange" />
-                  <span>DATA</span>
+            {/* 1ª e 2ª Edição Alinhadas Lateralmente */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
+              {/* 1ª Edição */}
+              <div className="flex flex-col justify-between space-y-3">
+                <div className="space-y-1">
+                  <span className="text-xs text-zinc-400 uppercase tracking-[0.3em]">
+                    1ª EDIÇÃO
+                  </span>
+                  <h3 className="text-2xl md:text-4xl font-black text-white uppercase tracking-wider font-sans leading-tight">
+                    LOWEND - O COMEÇO
+                  </h3>
                 </div>
-                <span className="text-sm md:text-lg font-bold text-white">11.09.26</span>
+                <div className="flex items-center gap-2 text-xs text-emerald-400 uppercase tracking-widest pt-1">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                  <span>STATUS: CONCLUÍDO</span>
+                </div>
               </div>
 
-              <div className="p-3 bg-zinc-950/80 rounded border border-zinc-800/80 flex flex-col justify-center">
+              {/* 2ª Edição */}
+              <div className="flex flex-col justify-between space-y-3 border-t md:border-t-0 md:border-l border-zinc-800 pt-6 md:pt-0 md:pl-10">
+                <div className="space-y-1">
+                  <span className="text-xs text-zinc-400 uppercase tracking-[0.3em]">
+                    2ª EDIÇÃO
+                  </span>
+                  <h3 className="text-2xl md:text-4xl font-black text-white uppercase tracking-wider font-sans leading-tight">
+                    LOWEND - AURORA
+                  </h3>
+                </div>
+                <div className="flex items-center gap-2 text-xs text-emerald-400 uppercase tracking-widest pt-1">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
+                  <span>STATUS: CONCLUÍDO</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Grid com Métricas Consolidadas */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 md:gap-4 py-2">
+              <div className="p-4 bg-zinc-950/80 rounded border border-zinc-800/80 flex flex-col justify-center">
+                <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] md:text-xs uppercase mb-1">
+                  <CheckCircle2 className="w-3.5 h-3.5 text-lowend-orange" />
+                  <span>LOTAÇÃO</span>
+                </div>
+                <span className="text-base md:text-xl font-bold text-white">2 SOLD OUTS</span>
+              </div>
+
+              <div className="p-4 bg-zinc-950/80 rounded border border-zinc-800/80 flex flex-col justify-center">
                 <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] md:text-xs uppercase mb-1">
                   <Clock className="w-3.5 h-3.5 text-lowend-orange" />
-                  <span>HORÁRIO</span>
+                  <span>IMERSÃO TOTAL</span>
                 </div>
-                <span className="text-sm md:text-lg font-bold text-white">20H</span>
+                <span className="text-base md:text-xl font-bold text-white">20HS DE FESTA</span>
               </div>
 
-              <div className="p-3 bg-zinc-950/80 rounded border border-zinc-800/80 flex flex-col justify-center">
+              <div className="p-4 bg-zinc-950/80 rounded border border-zinc-800/80 flex flex-col justify-center">
                 <div className="flex items-center gap-1.5 text-zinc-400 text-[10px] md:text-xs uppercase mb-1">
-                  <Timer className="w-3.5 h-3.5 text-lowend-orange" />
-                  <span>DURAÇÃO</span>
+                  <MapPin className="w-3.5 h-3.5 text-lowend-orange" />
+                  <span>EXPERIÊNCIA</span>
                 </div>
-                <span className="text-sm md:text-lg font-bold text-white">10H</span>
+                <span className="text-base md:text-xl font-bold text-white">2 AMBIENTES</span>
               </div>
             </div>
 
@@ -299,31 +324,42 @@ export default function WelcomeScreen({ onEnter }) {
           <ScrollIndicator />
         </div>
 
-        {/* SEÇÃO 3 */}
-        <div className="flex flex-col items-center justify-center min-h-[50vh] max-w-xl pb-16 pt-8">
+        {/* SEÇÃO 4 */}
+        <div className="flex flex-col items-center justify-center min-h-[50vh] max-w-2xl pb-16 pt-8 px-4">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: false }}
-            className="space-y-8"
+            className="space-y-8 w-full text-center"
           >
             <h3 className="text-2xl md:text-4xl font-bold uppercase tracking-widest text-white">
               Pronto para as fotos?
             </h3>
             
             <p className="text-zinc-400 text-xs md:text-sm tracking-wider font-mono">
-              SUA JORNADA PELO DESERTO FOI DOCUMENTADA.
+              SUA JORNADA FOI DOCUMENTADA. ESCOLHA O REGISTRO:
             </p>
 
-            <motion.button
-              onClick={onEnter}
-              className="w-full md:w-auto px-12 py-5 border-2 border-lowend-orange bg-lowend-orange/10 hover:bg-lowend-orange hover:text-black text-lowend-glow font-extrabold tracking-[0.25em] uppercase transition-all duration-300 rounded-lg shadow-[0_0_30px_rgba(255,77,0,0.4)] text-sm md:text-base cursor-pointer"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              Acessar Galeria Completa
-            </motion.button>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 md:gap-6 pt-2">
+              <motion.button
+                onClick={() => onEnter('edicao1')}
+                className="w-full sm:w-auto px-8 py-4 border-2 border-lowend-orange bg-lowend-orange/10 hover:bg-lowend-orange hover:text-black text-lowend-glow font-extrabold tracking-[0.2em] uppercase transition-all duration-300 rounded-lg shadow-[0_0_30px_rgba(255,77,0,0.4)] text-xs md:text-sm cursor-pointer"
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+              >
+                1ª Edição
+              </motion.button>
+
+              <motion.button
+                onClick={() => onEnter('edicao2')}
+                className="w-full sm:w-auto px-8 py-4 border-2 border-lowend-orange bg-lowend-orange/10 hover:bg-lowend-orange hover:text-black text-lowend-glow font-extrabold tracking-[0.2em] uppercase transition-all duration-300 rounded-lg shadow-[0_0_30px_rgba(255,77,0,0.4)] text-xs md:text-sm cursor-pointer"
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+              >
+                2ª Edição
+              </motion.button>
+            </div>
           </motion.div>
         </div>
 

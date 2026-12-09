@@ -3,14 +3,17 @@ import WelcomeScreen from './components/WelcomeScreen';
 import Gallery from './components/Gallery';
 
 function App() {
-  const [acessoLiberado, setAcessoLiberado] = useState(false);
+  const [edicaoAtiva, setEdicaoAtiva] = useState(null);
 
   return (
     <main className="min-h-screen bg-lowend-darkest font-sans">
-      {!acessoLiberado ? (
-        <WelcomeScreen onEnter={() => setAcessoLiberado(true)} />
+      {!edicaoAtiva ? (
+        <WelcomeScreen onEnter={(edicao) => setEdicaoAtiva(edicao)} />
       ) : (
-        <Gallery onBack={() => setAcessoLiberado(false)} />
+        <Gallery 
+          edition={edicaoAtiva} 
+          onBack={() => setEdicaoAtiva(null)} 
+        />
       )}
     </main>
   );

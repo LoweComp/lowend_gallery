@@ -1,32 +1,52 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useEffect, useMemo } from 'react';
+import { motion } from 'framer-motion';
 import { Download, ArrowLeft, Check, CheckSquare, Square, Eye, Sparkles, AlertTriangle } from 'lucide-react';
 import Lightbox from 'yet-another-react-lightbox';
 import 'yet-another-react-lightbox/styles.css';
 import LightboxDownload from "yet-another-react-lightbox/plugins/download";
 import { downloadImagesAsZip } from '../utils/downloadHelper';
 
-const PLACEHOLDER_PHOTOS = Array.from({ length: 217 }).map((_, index) => {
-  const numeroFormatado = String(index + 1).padStart(3, '0');
-  return {
-    id: index + 1,
-    url: `/fotos/LOWEND${numeroFormatado}.jpg`, 
-    title: `LOWEND Missão #${numeroFormatado}`
-  };
-});
+const EDITIONS_CONFIG = {
+  edicao1: {
+    count: 217,
+    prefix: 'LOWEND',
+    label: '1ª EDIÇÃO // O COMEÇO',
+    zipName: 'LOWEND_1ED_SELECAO.zip',
+  },
+  edicao2: {
+    count: 176,
+    prefix: 'LOWEND2ED',
+    label: '2ª EDIÇÃO // AURORA',
+    zipName: 'LOWEND_2ED_AURORA_SELECAO.zip',
+  },
+};
 
-export default function Gallery({ onBack }) {
+export default function Gallery({ onBack, edition = 'edicao1' }) {
   const [selectedIds, setSelectedIds] = useState([]);
   const [lightboxIndex, setLightboxIndex] = useState(-1);
   const [isDownloading, setIsDownloading] = useState(false);
 
-  // Rolar para o topo suavemente ao abrir a Galeria
+  const config = EDITIONS_CONFIG[edition] || EDITIONS_CONFIG.edicao1;
+
+  const photos = useMemo(() => {
+    return Array.from({ length: config.count }).map((_, index) => {
+      const numeroFormatado = String(index + 1).padStart(3, '0');
+      return {
+        id: index + 1,
+        url: `/fotos/${config.prefix}${numeroFormatado}.jpg`,
+        title: `${config.label} #${numeroFormatado}`,
+      };
+    });
+  }, [config]);
+
+  // Rolar para o topo suavemente e limpar seleção ao abrir/trocar a Galeria
   useEffect(() => {
+    setSelectedIds([]);
     window.scrollTo({
       top: 0,
-      behavior: 'smooth'
+      behavior: 'smooth',
     });
-  }, []);
+  }, [edition]);
 
   // Selecionar / Deselecionar foto individual
   const toggleSelect = (id) => {
@@ -37,10 +57,10 @@ export default function Gallery({ onBack }) {
 
   // Selecionar / Deselecionar Todas
   const toggleSelectAll = () => {
-    if (selectedIds.length === PLACEHOLDER_PHOTOS.length) {
+    if (selectedIds.length === photos.length) {
       setSelectedIds([]);
     } else {
-      setSelectedIds(PLACEHOLDER_PHOTOS.map((img) => img.id));
+      setSelectedIds(photos.map((img) => img.id));
     }
   };
 
@@ -48,8 +68,8 @@ export default function Gallery({ onBack }) {
   const handleDownload = async () => {
     if (selectedIds.length === 0) return;
     setIsDownloading(true);
-    const selectedImages = PLACEHOLDER_PHOTOS.filter((img) => selectedIds.includes(img.id));
-    await downloadImagesAsZip(selectedImages, 'LOWEND_SELECAO.zip');
+    const selectedImages = photos.filter((img) => selectedIds.includes(img.id));
+    await downloadImagesAsZip(selectedImages, config.zipName);
     setIsDownloading(false);
   };
 
@@ -70,7 +90,7 @@ export default function Gallery({ onBack }) {
 
           <div>
             <span className="text-[10px] font-mono tracking-[0.3em] text-lowend-orange block uppercase">
-              REGISTROS OFICIAIS
+              {config.label}
             </span>
             <h2 className="text-xl md:text-2xl font-black uppercase tracking-wider">
               LOWEND <span className="text-lowend-glow font-normal text-sm">/ GALERIA</span>
@@ -85,7 +105,7 @@ export default function Gallery({ onBack }) {
             onClick={toggleSelectAll}
             className="flex items-center gap-2 px-3.5 py-2 rounded-lg bg-zinc-900 border border-zinc-800 hover:border-zinc-700 text-xs font-mono text-zinc-300 hover:text-white transition-all cursor-pointer"
           >
-            {selectedIds.length === PLACEHOLDER_PHOTOS.length ? (
+            {selectedIds.length === photos.length ? (
               <>
                 <CheckSquare className="w-4 h-4 text-lowend-orange" />
                 <span>DESMARCAR TODAS</span>
@@ -137,7 +157,7 @@ export default function Gallery({ onBack }) {
         <div className="flex items-center justify-between py-3 px-4 rounded-xl bg-zinc-900/60 border border-zinc-800/80 mb-6 text-xs font-mono text-zinc-400">
           <span className="flex items-center gap-2">
             <Sparkles className="w-4 h-4 text-lowend-orange" />
-            TOTAL: <strong className="text-white">{PLACEHOLDER_PHOTOS.length} FOTOS</strong>
+            TOTAL: <strong className="text-white">{photos.length} FOTOS</strong>
           </span>
           <span>
             SELECIONADAS: <strong className="text-lowend-glow">{selectedIds.length}</strong>
@@ -146,7 +166,7 @@ export default function Gallery({ onBack }) {
 
         {/* GRID DE FOTOS */}
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-5">
-          {PLACEHOLDER_PHOTOS.map((photo, index) => {
+          {photos.map((photo, index) => {
             const isSelected = selectedIds.includes(photo.id);
 
             return (
@@ -154,7 +174,7 @@ export default function Gallery({ onBack }) {
                 key={photo.id}
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
+                transition={{ duration: 0.4, delay: Math.min(index * 0.03, 0.5) }}
                 className={`group relative rounded-xl overflow-hidden bg-zinc-900 border transition-all duration-300 ${
                   isSelected
                     ? 'border-lowend-orange shadow-[0_0_15px_rgba(255,77,0,0.3)] ring-2 ring-lowend-orange/50'
@@ -207,11 +227,11 @@ export default function Gallery({ onBack }) {
         open={lightboxIndex >= 0}
         close={() => setLightboxIndex(-1)}
         index={lightboxIndex}
-        slides={PLACEHOLDER_PHOTOS.map((p) => ({ 
+        slides={photos.map((p) => ({ 
           src: p.url,
           download: p.url
         }))}
-        plugins={[LightboxDownload]} // Botão de download nativo
+        plugins={[LightboxDownload]}
       />
 
     </div>
